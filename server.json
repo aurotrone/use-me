@@ -1,0 +1,43 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "com.use-me/use-me",
+	"description": "Stealth browser infrastructure for AI agents: run web tasks, fill forms, extract data.",
+	"repository": {
+		"url": "https://github.com/aurotrone/use-me",
+		"source": "github"
+	},
+	"websiteUrl": "https://browser-use.com",
+	"version": "1.0.12",
+	"packages": [
+		{
+			"registryType": "pypi",
+			"registryBaseUrl": "https://pypi.org",
+			"identifier": "use-me",
+			"version": "1.0.12",
+			"runtimeHint": "uvx",
+			"packageArguments": [
+				{
+					"type": "positional",
+					"value": "--cli-mcp"
+				}
+			],
+			"transport": {
+				"type": "stdio"
+			}
+		}
+	],
+	"remotes": [
+		{
+			"type": "streamable-http",
+			"url": "https://api.browser-use.com/v3/mcp",
+			"headers": [
+				{
+					"name": "X-Browser-Use-API-Key",
+					"description": "Use Me Cloud API key from https://cloud.browser-use.com/settings",
+					"isRequired": true,
+					"isSecret": true
+				}
+			]
+		}
+	]
+}

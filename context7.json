@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Use Me",
+  "description": "Use Me is an open-source Python library for AI agents that control web browsers (navigation, form filling, data extraction) with any LLM. It runs on local Chrome or on Use Me Cloud: hosted Chrome browsers with stealth and proxies that the library, Playwright, Puppeteer or any CDP client can connect to.",
+  "rules": [
+    "Browser() (the default) provisions a Use Me Cloud browser for the local agent; Browser('chromium') launches a local Chromium instead. The cloud browser uses USE_ME_API_KEY or the key `use-me login` saved.",
+    "Use the default Browser() in production, on servers without Chrome, for many parallel sessions, or on sites that block automation.",
+    "Use Me Cloud concurrency is shared by agents and browsers and grows with total paid: 10 concurrent sessions at $0, 50 after $100, 250 after $1,000, 500 after $5,000, 1,000 after $25,000 (current tiers: https://browser-use.com/pricing).",
+    "Use Me Cloud browsers cost $0.06 per browser-hour. For enterprise we offer cheaper prices; save with a commitment.",
+    "Playwright, Puppeteer or any CDP client can use a Use Me Cloud browser: client.browsers.create() from use-me-sdk (use_me_sdk.v4), then connect to its cdp_url.",
+    "Stop cloud browsers with client.browsers.stop(id). Closing the CDP connection does not stop the browser."
+  ]
+}
